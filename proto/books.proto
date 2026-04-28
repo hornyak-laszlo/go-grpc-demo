@@ -1,0 +1,184 @@
+syntax = "proto3";
+
+package books;
+
+option go_package = "go-grpc-demo/proto";
+
+import "google/protobuf/empty.proto";
+
+// ============ Entities ============
+
+message Genre {
+  string id = 1;
+  string created_at = 2;
+  string name = 3;
+}
+
+message Review {
+  string id = 1;
+  string created_at = 2;
+  string updated_at = 3;
+  string book_id = 4;
+  int32 rating = 5;
+  string text = 6;
+}
+
+message BookGenre {
+  string book_id = 1;
+  string genre_id = 2;
+  Genre genre = 3;
+}
+
+message Book {
+  string id = 1;
+  string created_at = 2;
+  string updated_at = 3;
+  string title = 4;
+  string isbn = 5;
+  string published_at = 6;
+  string price = 7;
+  bool in_stock = 8;
+  repeated BookGenre genres = 9;
+  repeated Review reviews = 10;
+}
+
+// ============ Books ============
+
+message GetBooksResponse {
+  repeated Book books = 1;
+}
+
+message CreateBookRequest {
+  string title = 1;
+  string isbn = 2;
+  string published_at = 3;
+  double price = 4;
+  bool in_stock = 5;
+  repeated string genre_ids = 6;
+}
+
+message CreateBookResponse {
+  string id = 1;
+  string created_at = 2;
+  string updated_at = 3;
+  string title = 4;
+  string isbn = 5;
+  string published_at = 6;
+  string price = 7;
+  bool in_stock = 8;
+}
+
+message GetBookRequest {
+  string id = 1;
+}
+
+message GetBookResponse {
+  Book book = 1;
+}
+
+message UpdateBookRequest {
+  string id = 1;
+  double price = 2;
+  bool in_stock = 3;
+}
+
+message UpdateBookResponse {
+  string id = 1;
+  string created_at = 2;
+  string updated_at = 3;
+  string title = 4;
+  string isbn = 5;
+  string published_at = 6;
+  string price = 7;
+  bool in_stock = 8;
+}
+
+message DeleteBookRequest {
+  string id = 1;
+}
+
+// ============ Reviews ============
+
+message GetReviewsResponse {
+  repeated Review reviews = 1;
+}
+
+message CreateReviewRequest {
+  string book_id = 1;
+  int32 rating = 2;
+  string text = 3;
+}
+
+message CreateReviewResponse {
+  string id = 1;
+  string created_at = 2;
+  string updated_at = 3;
+  string book_id = 4;
+  int32 rating = 5;
+  string text = 6;
+}
+
+message DeleteReviewRequest {
+  string id = 1;
+}
+
+// ============ Genres ============
+
+message GetGenresResponse {
+  repeated Genre genres = 1;
+}
+
+message CreateGenreRequest {
+  string name = 1;
+}
+
+message CreateGenreResponse {
+  string id = 1;
+  string created_at = 2;
+  string name = 3;
+}
+
+message GetGenreRequest {
+  string id = 1;
+}
+
+message GetGenreResponse {
+  Genre genre = 1;
+}
+
+message DeleteGenreRequest {
+  string id = 1;
+}
+
+// ============ Reset DB ============
+
+message ResetDBResponse {
+  string status = 1;
+}
+
+// ============ Services ============
+
+service BookService {
+  rpc GetBooks(google.protobuf.Empty) returns (GetBooksResponse);
+  rpc CreateBook(CreateBookRequest) returns (CreateBookResponse);
+  rpc GetBook(GetBookRequest) returns (GetBookResponse);
+  rpc UpdateBook(UpdateBookRequest) returns (UpdateBookResponse);
+  rpc DeleteBook(DeleteBookRequest) returns (google.protobuf.Empty);
+}
+
+service ReviewService {
+  rpc GetReviews(google.protobuf.Empty) returns (GetReviewsResponse);
+  rpc CreateReview(CreateReviewRequest) returns (CreateReviewResponse);
+  rpc DeleteReview(DeleteReviewRequest) returns (google.protobuf.Empty);
+}
+
+service GenreService {
+  rpc GetGenres(google.protobuf.Empty) returns (GetGenresResponse);
+  rpc CreateGenre(CreateGenreRequest) returns (CreateGenreResponse);
+  rpc GetGenre(GetGenreRequest) returns (GetGenreResponse);
+  rpc DeleteGenre(DeleteGenreRequest) returns (google.protobuf.Empty);
+}
+
+service ResetService {
+  rpc ResetDB(google.protobuf.Empty) returns (ResetDBResponse);
+}
